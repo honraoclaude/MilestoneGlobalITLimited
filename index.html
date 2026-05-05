@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milestone Global IT Limited — Empowering local businesses with AI agents, IT support, web development, and digital transformation solutions.">
+  <meta property="og:title" content="Milestone Global IT Limited | AI-Powered IT Solutions">
+  <meta property="og:description" content="Custom AI agents, IT support, and digital transformation for local businesses.">
+  <meta property="og:type" content="website">
+  <title>Milestone Global IT Limited | AI-Powered IT Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 38,34 2,34" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="20,14 32,34 8,34" fill="#2563EB" opacity="0.55"/>
+            <line x1="20" y1="2" x2="20" y2="34" stroke="#93C5FD" stroke-width="1.8"/>
+            <circle cx="20" cy="2" r="2.5" fill="#60A5FA"/>
+          </svg>
+        </div>
+        <span class="logo-text">Milestone <em>Global IT</em></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-cta">Get Started</a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-inner">
+      <div class="hero-content" data-reveal>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          AI-Powered Solutions for Local Businesses
+        </div>
+        <h1>
+          Empowering Local Businesses with
+          <span class="gradient-text">Smart IT Solutions</span>
+          &amp; <span class="gradient-text">AI Agents</span>
+        </h1>
+        <p class="hero-sub">
+          We help local businesses compete in the digital age — deploying intelligent AI agents,
+          robust IT infrastructure, and custom digital tools without the enterprise price tag.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            Get Started
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Book a Consultation</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <strong><span class="count" data-target="150">0</span>+</strong>
+            <span>Businesses Served</span>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <strong><span class="count" data-target="50">0</span>+</strong>
+            <span>AI Agents Deployed</span>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <strong><span class="count" data-target="98">0</span>%</strong>
+            <span>Client Satisfaction</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cards" aria-hidden="true">
+        <div class="fcard fcard-1">
+          <span class="fcard-ico">🤖</span>
+          <strong>AI Agent Active</strong>
+          <span>Processing 1,200 queries/day</span>
+        </div>
+        <div class="fcard fcard-2">
+          <span class="fcard-ico">📈</span>
+          <strong>Revenue Increased</strong>
+          <span>+34% this quarter</span>
+        </div>
+        <div class="fcard fcard-3">
+          <span class="fcard-ico">⚡</span>
+          <strong>Automation Live</strong>
+          <span>72 hours saved/week</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES OVERVIEW ===== -->
+  <section class="svc-overview" id="services-home">
+    <div class="container">
+      <div class="sec-header">
+        <span class="tag">What We Do</span>
+        <h2>Our Core Services</h2>
+        <p>Comprehensive IT and AI solutions tailored to help local businesses thrive in a digital world.</p>
+      </div>
+      <div class="svc-grid">
+
+        <div class="svc-card" data-reveal data-delay="0">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+              <circle cx="24" cy="20" r="7" stroke="#2563EB" stroke-width="2"/>
+              <circle cx="24" cy="20" r="3" fill="#2563EB"/>
+              <path d="M12 38c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="15" cy="32" r="2" fill="#60A5FA"/>
+              <circle cx="33" cy="32" r="2" fill="#60A5FA"/>
+              <path d="M11 32c0-2.2 1.8-4 4-4" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M37 28c2.2 0 4 1.8 4 4" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>AI Agent Development</h3>
+          <p>Custom AI assistants for customer support, sales automation, and workflow management — available 24/7.</p>
+          <a href="#services" class="svc-more">Explore service →</a>
+        </div>
+
+        <div class="svc-card" data-reveal data-delay="100">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+              <rect x="11" y="15" width="26" height="18" rx="3" stroke="#2563EB" stroke-width="2"/>
+              <path d="M19 37h10M24 33v4" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 22h5M16 27h9" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="34" cy="22" r="2.5" fill="#2563EB"/>
+            </svg>
+          </div>
+          <h3>IT Support & Solutions</h3>
+          <p>Expert system setup, cloud services, cybersecurity, and ongoing maintenance to keep your business running smoothly.</p>
+          <a href="#services" class="svc-more">Explore service →</a>
+        </div>
+
+        <div class="svc-card" data-reveal data-delay="200">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+              <rect x="9" y="19" width="30" height="20" rx="2.5" stroke="#2563EB" stroke-width="2"/>
+              <path d="M18 19v-4h12v4" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+              <path d="M19 30l4 4 8-8" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Website & App Development</h3>
+          <p>Beautiful, responsive websites, e-commerce platforms, and mobile apps built to convert and impress.</p>
+          <a href="#services" class="svc-more">Explore service →</a>
+        </div>
+
+        <div class="svc-card" data-reveal data-delay="300">
+          <div class="svc-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+              <path d="M12 30l5-9 5 5 5-10 5 7" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="36" cy="23" r="3.5" fill="#60A5FA"/>
+              <path d="M10 36h28" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Digital Transformation</h3>
+          <p>Process automation, CRM setup, and smart digital tools that modernise your entire business operation.</p>
+          <a href="#services" class="svc-more">Explore service →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual" data-reveal>
+          <div class="about-img">
+            <div class="ab-rings">
+              <div class="ab-ring r1"></div>
+              <div class="ab-ring r2"></div>
+              <div class="ab-ring r3"></div>
+              <div class="ab-center">
+                <svg viewBox="0 0 80 80" fill="none" width="72">
+                  <polygon points="40,5 73,65 7,65" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polygon points="40,22 62,65 18,65" fill="#1E40AF" opacity="0.45"/>
+                  <line x1="40" y1="5" x2="40" y2="65" stroke="#93C5FD" stroke-width="1.8"/>
+                  <circle cx="40" cy="5" r="3" fill="#60A5FA"/>
+                  <circle cx="7" cy="65" r="3" fill="#60A5FA"/>
+                  <circle cx="73" cy="65" r="3" fill="#60A5FA"/>
+                </svg>
+                <span>Milestone</span>
+              </div>
+            </div>
+          </div>
+          <div class="ab-badge">
+            <span class="ab-badge-ico">🏆</span>
+            <div>
+              <strong>5+ Years</strong>
+              <span>Delivering Excellence</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content" data-reveal>
+          <span class="tag">Who We Are</span>
+          <h2>A Forward-Thinking IT Partner for Local Businesses</h2>
+          <p class="about-lead">Milestone Global IT Limited was founded with a clear mission: to make enterprise-grade technology accessible and affordable for local businesses. We believe every company — regardless of size — deserves smart, scalable IT solutions.</p>
+          <p>From deploying AI agents that handle customer enquiries 24/7, to building the digital infrastructure that powers growth — we combine deep technical expertise with a genuine understanding of what local businesses need to thrive.</p>
+          <div class="about-vals">
+            <div class="aval">
+              <span>🎯</span>
+              <div>
+                <h4>Mission-Driven</h4>
+                <p>Every solution is built around your specific business goals and outcomes.</p>
+              </div>
+            </div>
+            <div class="aval">
+              <span>🔒</span>
+              <div>
+                <h4>Trusted & Reliable</h4>
+                <p>Data security and system uptime are non-negotiable in everything we build.</p>
+              </div>
+            </div>
+            <div class="aval">
+              <span>🚀</span>
+              <div>
+                <h4>Innovation First</h4>
+                <p>We stay ahead of technology trends so your business always does too.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Work With Us</a>
+        </div>
+      </div>
+
+      <div class="about-stats-row">
+        <div class="astat" data-reveal>
+          <h3 class="astat-num" data-val="150+">0+</h3>
+          <p>Local Businesses Served</p>
+        </div>
+        <div class="astat" data-reveal>
+          <h3 class="astat-num" data-val="50+">0+</h3>
+          <p>AI Agents Deployed</p>
+        </div>
+        <div class="astat" data-reveal>
+          <h3 class="astat-num" data-val="98%">0%</h3>
+          <p>Client Retention Rate</p>
+        </div>
+        <div class="astat" data-reveal>
+          <h3 class="astat-num" data-val="5+">0+</h3>
+          <p>Years of Excellence</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES DETAILED ===== -->
+  <section class="svc-detail" id="services">
+    <div class="container">
+      <div class="sec-header">
+        <span class="tag">Our Services</span>
+        <h2>Everything Your Business Needs to Thrive Digitally</h2>
+        <p>Tailored solutions built specifically for local and growing businesses — from AI to infrastructure.</p>
+      </div>
+
+      <!-- AI Agents -->
+      <div class="sd-item" data-reveal>
+        <div class="sd-icon-wrap">
+          <svg viewBox="0 0 64 64" fill="none" width="64">
+            <rect width="64" height="64" rx="16" fill="#EFF6FF"/>
+            <circle cx="32" cy="27" r="10" stroke="#2563EB" stroke-width="2.5"/>
+            <circle cx="32" cy="27" r="4" fill="#2563EB"/>
+            <path d="M18 46c0-7.7 6.3-14 14-14s14 6.3 14 14" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="18" cy="42" r="3.5" fill="#60A5FA"/>
+            <circle cx="46" cy="42" r="3.5" fill="#60A5FA"/>
+            <path d="M12 42c0-3.3 2.7-6 6-6" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+            <path d="M46 36c3.3 0 6 2.7 6 6" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="sd-body">
+          <h3>AI Agent Development</h3>
+          <p>Transform how your business interacts with customers. Our custom AI agents work around the clock, handling enquiries, qualifying leads, booking appointments, and automating repetitive tasks — so your team focuses on what matters most.</p>
+          <div class="sd-features">
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Custom Chatbots</strong><p>Intelligent conversational agents for your website, WhatsApp, or social media</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Voice Agents</strong><p>AI-powered phone assistants that handle calls, take bookings, and answer FAQs</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Sales Automation</strong><p>AI that qualifies leads, follows up prospects, and nurtures customer relationships</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Workflow Automation</strong><p>Eliminate manual processes with automation that integrates with your existing tools</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT Support -->
+      <div class="sd-item sd-rev" data-reveal>
+        <div class="sd-icon-wrap">
+          <svg viewBox="0 0 64 64" fill="none" width="64">
+            <rect width="64" height="64" rx="16" fill="#EFF6FF"/>
+            <rect x="9" y="14" width="46" height="30" rx="3" stroke="#2563EB" stroke-width="2.5"/>
+            <path d="M21 50h22M32 44v6" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M16 24h8M16 30h14M16 36h10" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="46" cy="24" r="3.5" fill="#2563EB"/>
+            <path d="M41 30h10" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="sd-body">
+          <h3>IT Support &amp; Solutions</h3>
+          <p>Reliable IT support is the backbone of any successful business. From initial setup to ongoing maintenance, we ensure your systems run smoothly, securely, and efficiently — so you never have to worry about tech disruptions.</p>
+          <div class="sd-features">
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>System Setup &amp; Configuration</strong><p>Professional setup of hardware, software, networks, and business applications</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Cloud Services</strong><p>Migration, management, and optimisation of cloud infrastructure (AWS, Azure, GCP)</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Cybersecurity</strong><p>Protect your business with firewalls, endpoint security, and regular audits</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Data Management &amp; Backup</strong><p>Automated backups, disaster recovery planning, and secure data storage</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Web & App Dev -->
+      <div class="sd-item" data-reveal>
+        <div class="sd-icon-wrap">
+          <svg viewBox="0 0 64 64" fill="none" width="64">
+            <rect width="64" height="64" rx="16" fill="#EFF6FF"/>
+            <rect x="7" y="18" width="50" height="34" rx="3" stroke="#2563EB" stroke-width="2.5"/>
+            <path d="M19 18v-6h26v6" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 38l7 7 14-14" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 28h10M40 28h10" stroke="#1E40AF" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="sd-body">
+          <h3>Website &amp; App Development</h3>
+          <p>Your digital presence is your first impression. We build fast, beautiful, and conversion-optimised websites and apps that reflect your brand and drive real business results — fully tailored to your customers.</p>
+          <div class="sd-features">
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Responsive Websites</strong><p>Fast, SEO-friendly sites that look stunning on all devices and drive enquiries</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>E-Commerce Platforms</strong><p>Online stores with payments, inventory management, and customer accounts</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Mobile App Development</strong><p>iOS and Android apps that extend your reach and improve customer engagement</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Web Applications</strong><p>Custom portals, dashboards, and business tools built to your specifications</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Transformation -->
+      <div class="sd-item sd-rev" data-reveal>
+        <div class="sd-icon-wrap">
+          <svg viewBox="0 0 64 64" fill="none" width="64">
+            <rect width="64" height="64" rx="16" fill="#EFF6FF"/>
+            <path d="M10 42l8-16 8 8 8-18 8 12 8-10" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="54" cy="18" r="5" fill="#60A5FA"/>
+            <path d="M8 52h48" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="26" r="3" fill="#1E40AF"/>
+            <circle cx="34" cy="18" r="3" fill="#1E40AF"/>
+            <circle cx="46" cy="28" r="3" fill="#1E40AF"/>
+          </svg>
+        </div>
+        <div class="sd-body">
+          <h3>Digital Transformation</h3>
+          <p>Ready to modernise your business? We guide you through a complete digital overhaul — replacing manual processes with smart automation, and implementing the tools that put your business ahead of competitors.</p>
+          <div class="sd-features">
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Process Automation</strong><p>Identify bottlenecks and eliminate them with intelligent automation that saves time</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>CRM Implementation</strong><p>Set up and customise CRM systems to manage customers and sales pipelines</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Digital Tools for SMEs</strong><p>Project management, communication, and productivity tools for small businesses</p></div>
+            </div>
+            <div class="sdf">
+              <span class="sdf-check">✓</span>
+              <div><strong>Strategy &amp; Consulting</strong><p>Expert guidance on your digital roadmap, technology choices, and planning</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <div class="sec-header sec-light">
+        <span class="tag tag-light">Why Milestone</span>
+        <h2>Why Businesses Choose Us</h2>
+        <p>Technical excellence combined with genuine care for your business success.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" data-reveal>
+          <div class="why-ico">🎓</div>
+          <h3>Deep IT Expertise</h3>
+          <p>Years of hands-on experience across AI development, cloud infrastructure, cybersecurity, and software engineering.</p>
+        </div>
+        <div class="why-card" data-reveal>
+          <div class="why-ico">🤝</div>
+          <h3>Tailored Solutions</h3>
+          <p>We don't do one-size-fits-all. Every solution is custom-designed around your specific business needs and goals.</p>
+        </div>
+        <div class="why-card" data-reveal>
+          <div class="why-ico">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>Our agile approach means you see results quickly, without compromising on quality or security.</p>
+        </div>
+        <div class="why-card" data-reveal>
+          <div class="why-ico">🛡️</div>
+          <h3>Ongoing Support</h3>
+          <p>Our relationship doesn't end at launch. We provide continuous monitoring, maintenance, and dedicated support.</p>
+        </div>
+        <div class="why-card" data-reveal>
+          <div class="why-ico">💰</div>
+          <h3>Affordable &amp; Scalable</h3>
+          <p>Enterprise-grade technology at prices built for local businesses, with flexible plans that scale as you grow.</p>
+        </div>
+        <div class="why-card" data-reveal>
+          <div class="why-ico">📍</div>
+          <h3>Local Business Focus</h3>
+          <p>We understand the unique challenges local businesses face and build solutions with your community in mind.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="sec-header">
+        <span class="tag">Our Work</span>
+        <h2>Case Studies &amp; Portfolio</h2>
+        <p>Real results for real businesses — see how we've transformed operations with AI and technology.</p>
+      </div>
+      <div class="port-grid">
+
+        <div class="port-card" data-reveal>
+          <div class="port-img" style="background:linear-gradient(135deg,#1E3A8A,#2563EB)">
+            <div class="port-pattern"></div>
+            <span class="port-emoji">🤖</span>
+            <div class="port-label">AI Customer Support Agent</div>
+          </div>
+          <div class="port-tags"><span>AI Agent</span><span>Customer Support</span></div>
+          <div class="port-body">
+            <h3>24/7 AI Support Agent for Local Retailer</h3>
+            <p>Deployed a custom AI chatbot handling 85% of customer enquiries automatically — reducing response time from hours to seconds.</p>
+            <div class="port-metrics">
+              <div class="pm"><strong>85%</strong><span>Queries Automated</span></div>
+              <div class="pm"><strong>3×</strong><span>Faster Response</span></div>
+              <div class="pm"><strong>40%</strong><span>Cost Reduction</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-card" data-reveal>
+          <div class="port-img" style="background:linear-gradient(135deg,#065F46,#059669)">
+            <div class="port-pattern"></div>
+            <span class="port-emoji">🛍️</span>
+            <div class="port-label">E-Commerce Platform</div>
+          </div>
+          <div class="port-tags"><span>Web Dev</span><span>E-Commerce</span></div>
+          <div class="port-body">
+            <h3>E-Commerce Launch for Local Boutique</h3>
+            <p>Built a full-featured online store with payments, inventory management, and an AI-powered product recommendation engine.</p>
+            <div class="port-metrics">
+              <div class="pm"><strong>£120K</strong><span>First-Year Revenue</span></div>
+              <div class="pm"><strong>2,400+</strong><span>Online Orders</span></div>
+              <div class="pm"><strong>4.9★</strong><span>Customer Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-card" data-reveal>
+          <div class="port-img" style="background:linear-gradient(135deg,#4C1D95,#7C3AED)">
+            <div class="port-pattern"></div>
+            <span class="port-emoji">📞</span>
+            <div class="port-label">AI Voice Agent</div>
+          </div>
+          <div class="port-tags"><span>Voice AI</span><span>Healthcare</span></div>
+          <div class="port-body">
+            <h3>Voice AI for Healthcare Booking</h3>
+            <p>Implemented an AI voice agent for a clinic to handle bookings, reminders, and patient FAQs — 24/7 in multiple languages.</p>
+            <div class="port-metrics">
+              <div class="pm"><strong>90%</strong><span>Calls Handled by AI</span></div>
+              <div class="pm"><strong>60hrs</strong><span>Saved Per Month</span></div>
+              <div class="pm"><strong>0</strong><span>Missed Calls</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-card" data-reveal>
+          <div class="port-img" style="background:linear-gradient(135deg,#92400E,#D97706)">
+            <div class="port-pattern"></div>
+            <span class="port-emoji">⚙️</span>
+            <div class="port-label">Digital Transformation</div>
+          </div>
+          <div class="port-tags"><span>CRM</span><span>Automation</span></div>
+          <div class="port-body">
+            <h3>Full Digital Overhaul for Construction Firm</h3>
+            <p>Migrated a traditional firm to a fully digital workflow with CRM integration, automated invoicing, and project management tools.</p>
+            <div class="port-metrics">
+              <div class="pm"><strong>72hrs</strong><span>Saved Per Week</span></div>
+              <div class="pm"><strong>34%</strong><span>Revenue Growth</span></div>
+              <div class="pm"><strong>100%</strong><span>Paper-Free</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="sec-header">
+        <span class="tag">Testimonials</span>
+        <h2>What Our Clients Say</h2>
+        <p>Don't just take our word for it — hear from the businesses we've helped transform.</p>
+      </div>
+      <div class="testi-grid">
+
+        <div class="tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <p>"Milestone built us an AI chatbot that handles customer enquiries around the clock. Our team now focuses on actually serving customers, not just answering basic questions. Absolutely game-changing for our business."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar">SM</div>
+            <div>
+              <strong>Sarah Mitchell</strong>
+              <span>Owner, Mitchell's Home Interiors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tcard tcard-featured" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <p>"The team at Milestone transformed our outdated processes into a slick digital operation. From CRM to automated invoicing, everything just works. Best investment we've made in years — highly recommended to any local business."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar">JO</div>
+            <div>
+              <strong>James O'Brien</strong>
+              <span>Director, O'Brien &amp; Sons Construction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <p>"We had a new website and AI booking system live within 3 weeks. Our online appointments have doubled and we're getting enquiries we never would have had before. The support team is always responsive and genuinely helpful."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar">AP</div>
+            <div>
+              <strong>Amara Patel</strong>
+              <span>Practice Manager, Patel Dental Clinic</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="sec-header">
+        <span class="tag">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about our AI agents and IT services.</p>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q">
+            What exactly is an AI agent and how can it help my business?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>An AI agent is a software system that can understand, reason, and respond to human input autonomously. For your business, this could mean a chatbot answering customer queries 24/7, a voice agent booking appointments over the phone, or automation that processes orders and updates your systems without human involvement. They save time, reduce costs, and dramatically improve customer satisfaction.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            How long does it take to build and deploy an AI agent?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>A basic AI chatbot can be deployed within 1–2 weeks. More complex systems — such as voice agents with custom integrations or multi-step workflow automation — typically take 3–6 weeks. We'll provide you with a clear, detailed timeline after your free initial consultation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            Do I need any technical knowledge to manage an AI agent?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Not at all. We design our AI agents to be simple to use and manage. We provide full training, documentation, and an easy-to-use dashboard so you can monitor performance and make updates without any coding knowledge. Our support team is always on hand if you need assistance.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            How much do your services cost?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Pricing depends on the complexity and scope of your project. We offer flexible packages to suit different budgets, with options for one-time project fees and ongoing monthly plans. We're fully transparent about costs with no hidden fees. Book a free consultation and we'll provide a detailed, no-obligation quote tailored to your needs.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            Can you integrate AI agents with my existing systems?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Yes. Our AI agents integrate with most popular business tools including CRMs (HubSpot, Salesforce), booking systems, e-commerce platforms (Shopify, WooCommerce), email marketing tools, WhatsApp Business, and many more. We'll assess your current setup and design the integration to fit seamlessly into your workflow.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            Is my business data safe with your AI systems?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Absolutely. Data security is our top priority. All systems use enterprise-grade encryption, comply with UK GDPR requirements, and are hosted on secure, audited infrastructure. We never share your data with third parties without explicit consent, and you always retain full ownership of your business data.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            What ongoing support do you provide after launch?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>We offer comprehensive post-launch support including 24/7 system monitoring, regular maintenance and updates, performance optimisation, and a dedicated support team reachable by email, phone, or chat. We also provide monthly performance reports so you can clearly see the ROI of your technology investment.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            Do you work with businesses outside of tech industries?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Absolutely. We work across all sectors — retail, hospitality, healthcare, construction, legal, beauty, and more. AI agents and digital transformation add value to any business that communicates with customers, manages bookings, or has repetitive administrative tasks, regardless of the industry.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="sec-header">
+        <span class="tag">Get In Touch</span>
+        <h2>Ready to Transform Your Business?</h2>
+        <p>Book a free consultation and discover how AI and smart IT solutions can drive your growth.</p>
+      </div>
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <div class="cinfo-card">
+            <div class="cinfo-ico">📧</div>
+            <h4>Email Us</h4>
+            <p>hello@milestoneglobalit.com</p>
+            <p>support@milestoneglobalit.com</p>
+          </div>
+          <div class="cinfo-card">
+            <div class="cinfo-ico">📞</div>
+            <h4>Call Us</h4>
+            <p>+44 (0) 20 1234 5678</p>
+            <p>Mon–Fri, 9am – 6pm GMT</p>
+          </div>
+          <div class="cinfo-card">
+            <div class="cinfo-ico">📍</div>
+            <h4>Find Us</h4>
+            <p>123 Innovation Street</p>
+            <p>London, EC1A 1BB, UK</p>
+          </div>
+          <div class="cinfo-promo">
+            <h3>Free Consultation</h3>
+            <p>30 minutes with our experts — no pressure, no obligation. Just honest advice about what technology can do for your business.</p>
+            <a href="#contact-form" class="btn btn-primary">Book Now</a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap" id="contact-form">
+          <h3>Send Us a Message</h3>
+          <form id="contactForm" class="cform" novalidate>
+            <div class="cform-row">
+              <div class="cform-field">
+                <label>First Name *</label>
+                <input type="text" placeholder="John" required>
+              </div>
+              <div class="cform-field">
+                <label>Last Name *</label>
+                <input type="text" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="cform-field">
+              <label>Business Email *</label>
+              <input type="email" placeholder="john@yourbusiness.com" required>
+            </div>
+            <div class="cform-field">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+44 (0) 7700 000 000">
+            </div>
+            <div class="cform-field">
+              <label>Service Interested In *</label>
+              <select required>
+                <option value="">Select a service...</option>
+                <option>AI Agent Development</option>
+                <option>IT Support &amp; Solutions</option>
+                <option>Website &amp; App Development</option>
+                <option>Digital Transformation</option>
+                <option>Free Consultation</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="cform-field">
+              <label>Tell Us About Your Business *</label>
+              <textarea rows="4" placeholder="Briefly describe your business and what you're looking to achieve..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Request Free Consultation
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+            </button>
+            <div class="cform-success" id="formSuccess">
+              <span>✅</span>
+              <div>
+                <strong>Message sent!</strong>
+                <p>We'll be in touch within 24 hours.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo footer-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <polygon points="20,2 38,34 2,34" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="20,14 32,34 8,34" fill="#2563EB" opacity="0.55"/>
+                <line x1="20" y1="2" x2="20" y2="34" stroke="#93C5FD" stroke-width="1.8"/>
+                <circle cx="20" cy="2" r="2.5" fill="#60A5FA"/>
+              </svg>
+            </div>
+            <span class="logo-text">Milestone <em>Global IT</em></span>
+          </a>
+          <p>Empowering local businesses with cutting-edge AI solutions and expert IT support. Your growth, our mission.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="dashboard.html">Milo Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">AI Agent Development</a></li>
+            <li><a href="#services">IT Support &amp; Solutions</a></li>
+            <li><a href="#services">Website Development</a></li>
+            <li><a href="#services">App Development</a></li>
+            <li><a href="#services">Digital Transformation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>hello@milestoneglobalit.com</li>
+            <li>+44 (0) 20 1234 5678</li>
+            <li>London, United Kingdom</li>
+          </ul>
+          <div class="footer-gdpr">🔒 GDPR Compliant</div>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Milestone Global IT Limited. All rights reserved. Company Reg. No. 12345678.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+  <!-- ===== MILO AI CHATBOT WIDGET ===== -->
+  <div class="mchat" id="mchatRoot" aria-live="polite">
+
+    <!-- Toggle Button -->
+    <button class="mchat-toggle" id="mchatBtn" aria-label="Open Milo AI Chat" aria-expanded="false">
+      <!-- Chat icon (shown when closed) -->
+      <svg id="mchatIcoChat" class="mchat-toggle-icon" width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8.5"  cy="11" r="1" fill="#fff"/>
+        <circle cx="12"   cy="11" r="1" fill="#fff"/>
+        <circle cx="15.5" cy="11" r="1" fill="#fff"/>
+      </svg>
+      <!-- Close icon (shown when open) -->
+      <svg id="mchatIcoX" class="mchat-toggle-icon hidden" width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18M6 6l12 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="mchat-badge hidden" id="mchatBadge">1</span>
+    </button>
+
+    <!-- Chat Panel -->
+    <div class="mchat-panel" id="mchatPanel" role="dialog" aria-modal="true" aria-label="Chat with Milo — Milestone Global IT">
+
+      <!-- Header -->
+      <div class="mchat-header">
+        <div class="mchat-avatar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="8" width="18" height="13" rx="3" stroke="#fff" stroke-width="1.8" fill="none"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <circle cx="9"  cy="14" r="1.5" fill="#fff"/>
+            <circle cx="15" cy="14" r="1.5" fill="#fff"/>
+            <path d="M9 18c0-1.7 1.3-3 3-3s3 1.3 3 3" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="mchat-header-info">
+          <strong>Milo — AI Assistant</strong>
+          <div class="mchat-status" id="mchatStatus">
+            <span class="mchat-status-dot" id="mchatStatusDot"></span>
+            <span id="mchatStatusText">Connecting…</span>
+          </div>
+        </div>
+        <div class="mchat-header-actions">
+          <button class="mchat-hdr-btn" id="mchatMinimise" title="Minimise" aria-label="Minimise chat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="mchat-hdr-btn" id="mchatClose" aria-label="Close chat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18M6 6l12 12" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- GDPR Consent Banner -->
+      <div class="mchat-gdpr" id="mchatGdpr">
+        <p class="mchat-gdpr-text">
+          🔒 By chatting, you agree to our <a href="#" onclick="return false">Privacy Policy</a>.
+          Your data is used only to provide support and is never sold.
+          <strong>UK GDPR compliant.</strong>
+        </p>
+        <button class="mchat-gdpr-accept" id="mchatGdprAccept">Accept &amp; Chat</button>
+      </div>
+
+      <!-- Messages Log -->
+      <div class="mchat-msgs" id="mchatMsgs" role="log" aria-label="Chat messages"></div>
+
+      <!-- Quick Reply Buttons -->
+      <div class="mchat-quick-wrap" id="mchatQuick"></div>
+
+      <!-- Input Row -->
+      <div class="mchat-input-row">
+        <button class="mchat-icon-btn mchat-attach-btn" id="mchatAttach" title="Attach a file" aria-label="Attach file">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <input type="file" id="mchatFile" style="display:none" accept="image/*,.pdf,.doc,.docx,.xlsx,.csv">
+        <textarea class="mchat-text" id="mchatInput" placeholder="Type a message…" rows="1" aria-label="Type your message"></textarea>
+        <button class="mchat-icon-btn mchat-send-btn" id="mchatSend" disabled aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="mchat-foot">
+        Powered by <a href="#" onclick="return false">Milestone Global IT</a>
+        &nbsp;·&nbsp;
+        <a href="dashboard.html" target="_blank">Agent Dashboard</a>
+        &nbsp;·&nbsp;
+        <a href="#" onclick="return false">Privacy</a>
+      </div>
+
+    </div><!-- end .mchat-panel -->
+  </div><!-- end #mchatRoot -->
+  <!-- ===== END MILO CHATBOT ===== -->
+
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

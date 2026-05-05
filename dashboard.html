@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milo Dashboard — Milestone Global IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #2563EB;
+      --dark:   #111827;
+      --char:   #1F2937;
+      --grey:   #6B7280;
+      --lgrey:  #9CA3AF;
+      --border: #E5E7EB;
+      --bg:     #F8FAFC;
+      --white:  #FFFFFF;
+      --green:  #10B981;
+      --amber:  #F59E0B;
+      --red:    #EF4444;
+      --purple: #8B5CF6;
+      --r:      12px;
+      --sh:     0 4px 20px rgba(0,0,0,.07);
+    }
+
+    html, body { height: 100%; font-family: 'Poppins', system-ui, sans-serif; background: var(--bg); color: var(--char); font-size: 14px; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    .hdr {
+      background: linear-gradient(135deg, #0B1B4D, #1E3A8A, #2563EB);
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,.2);
+    }
+    .hdr-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; font-size: .95rem; }
+    .hdr-logo em { font-style: normal; color: #60A5FA; }
+    .hdr-title { font-size: .9rem; font-weight: 600; color: rgba(255,255,255,.7); margin-left: 4px; }
+    .hdr-title::before { content: '/ '; opacity: .5; }
+    .hdr-spacer { flex: 1; }
+    .hdr-link {
+      font-size: .8rem;
+      color: rgba(255,255,255,.72);
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.2);
+      transition: all .18s;
+    }
+    .hdr-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+    /* ── LAYOUT ── */
+    .layout { display: flex; height: calc(100vh - 60px); overflow: hidden; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 340px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .sb-top { padding: 16px; border-bottom: 1px solid var(--border); }
+    .sb-top h2 { font-size: .9rem; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .sb-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 8px 12px;
+    }
+    .sb-search input {
+      flex: 1;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: .84rem;
+      color: var(--char);
+      outline: none;
+    }
+    .sb-search input::placeholder { color: var(--lgrey); }
+
+    .sb-filters { display: flex; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .sb-filter {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--grey);
+      cursor: pointer;
+      transition: all .18s;
+      font-family: inherit;
+    }
+    .sb-filter.active { background: #EFF6FF; color: var(--blue); border-color: #BFDBFE; }
+    .sb-filter:hover:not(.active) { border-color: var(--blue); color: var(--blue); }
+
+    .conv-list { flex: 1; overflow-y: auto; }
+    .conv-list::-webkit-scrollbar { width: 4px; }
+    .conv-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .conv-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--bg);
+      cursor: pointer;
+      transition: background .15s;
+      position: relative;
+    }
+    .conv-item:hover { background: var(--bg); }
+    .conv-item.active { background: #EFF6FF; border-left: 3px solid var(--blue); }
+    .conv-item-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .conv-av {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .78rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .conv-meta { flex: 1; min-width: 0; }
+    .conv-name { font-size: .86rem; font-weight: 600; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conv-email { font-size: .74rem; color: var(--lgrey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conv-time { font-size: .68rem; color: var(--lgrey); white-space: nowrap; flex-shrink: 0; }
+    .conv-preview { font-size: .78rem; color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+    .conv-badges { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+    .badge {
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .badge-open     { background: #DCFCE7; color: #166534; }
+    .badge-esc      { background: #FEF3C7; color: #92400E; }
+    .badge-resolved { background: #F3F4F6; color: var(--grey); }
+    .badge-lead     { background: #EDE9FE; color: #5B21B6; }
+    .badge-consult  { background: #DBEAFE; color: #1E40AF; }
+    .badge-callback { background: #FCE7F3; color: #9D174D; }
+    .badge-chat     { background: #F0FDF4; color: #166534; }
+
+    .sb-empty { padding: 48px 24px; text-align: center; color: var(--lgrey); }
+    .sb-empty-ico { font-size: 2.5rem; margin-bottom: 12px; }
+    .sb-empty p { font-size: .84rem; line-height: 1.6; }
+
+    /* ── MAIN PANEL ── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Stats bar */
+    .stats-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+    .stat-block { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .stat-ico {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .stat-block h3 { font-size: 1.3rem; font-weight: 800; color: var(--dark); line-height: 1; }
+    .stat-block p  { font-size: .72rem; color: var(--lgrey); margin-top: 2px; }
+    .stats-sep { width: 1px; height: 36px; background: var(--border); flex-shrink: 0; }
+
+    .stats-actions { margin-left: auto; display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-sm {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid;
+      font-family: inherit;
+      transition: all .18s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-outline { background: transparent; color: var(--grey); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-danger  { background: transparent; color: var(--red); border-color: #FECACA; }
+    .btn-danger:hover  { background: #FEF2F2; }
+
+    /* Detail area */
+    .detail { flex: 1; overflow-y: auto; padding: 24px; }
+    .detail::-webkit-scrollbar { width: 6px; }
+    .detail::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .detail-empty {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--lgrey);
+      gap: 12px;
+    }
+    .detail-empty-ico { font-size: 3.5rem; }
+    .detail-empty h3  { font-size: 1rem; font-weight: 600; color: var(--dark); }
+    .detail-empty p   { font-size: .84rem; text-align: center; max-width: 280px; line-height: 1.6; }
+
+    /* Lead card */
+    .lead-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--sh);
+    }
+    .lead-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .lead-av {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .lead-info h3 { font-size: 1rem; font-weight: 700; color: var(--dark); }
+    .lead-info p  { font-size: .78rem; color: var(--lgrey); margin-top: 3px; }
+
+    .lead-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .lead-field { }
+    .lead-field label { font-size: .7rem; font-weight: 600; color: var(--lgrey); text-transform: uppercase; letter-spacing: .08em; display: block; margin-bottom: 3px; }
+    .lead-field span  { font-size: .84rem; color: var(--char); font-weight: 500; }
+
+    .lead-actions { margin-top: 16px; display: flex; gap: 8px; }
+    .btn-prim {
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all .18s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-blue { background: linear-gradient(135deg,#1E40AF,#2563EB); color: #fff; }
+    .btn-blue:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(37,99,235,.35); }
+    .btn-green { background: #10B981; color: #fff; }
+    .btn-green:hover { background: #059669; }
+
+    /* Chat log */
+    .chat-log { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r); padding: 20px; box-shadow: var(--sh); }
+    .chat-log h4 { font-size: .84rem; font-weight: 700; color: var(--dark); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .log-msgs { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
+    .log-msgs::-webkit-scrollbar { width: 4px; }
+    .log-msgs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .log-row { display: flex; gap: 8px; align-items: flex-end; }
+    .log-row.user { flex-direction: row-reverse; }
+    .log-av-sm {
+      width: 26px; height: 26px; min-width: 26px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .6rem; color: #fff; font-weight: 700;
+    }
+    .log-bub {
+      max-width: 78%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: .82rem;
+      line-height: 1.55;
+      word-wrap: break-word;
+    }
+    .log-bub.bot  { background: #F3F4F6; color: var(--char); border-bottom-left-radius: 3px; }
+    .log-bub.user { background: linear-gradient(135deg,#1E40AF,#2563EB); color: #fff; border-bottom-right-radius: 3px; }
+    .log-bub.sys  { background: #F9FAFB; color: var(--lgrey); border: 1px solid var(--border); border-radius: 999px; font-size: .72rem; text-align: center; max-width: 100%; width: 100%; }
+    .log-time { font-size: .62rem; color: var(--lgrey); margin-top: 3px; padding: 0 2px; display: block; }
+    .log-row.user .log-time { text-align: right; }
+
+    /* Status selector */
+    .status-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .status-row label { font-size: .78rem; font-weight: 600; color: var(--grey); }
+    .status-sel {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: .78rem;
+      color: var(--char);
+      background: var(--white);
+      outline: none;
+      cursor: pointer;
+    }
+    .status-sel:focus { border-color: var(--blue); }
+
+    /* Notification toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: var(--r);
+      font-size: .82rem;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+      z-index: 9999;
+      animation: toastIn .3s ease;
+      max-width: 320px;
+    }
+    @keyframes toastIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Export modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.45);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9000;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 32px;
+      max-width: 480px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+    .modal h3 { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .modal p  { font-size: .84rem; color: var(--grey); margin-bottom: 20px; line-height: 1.6; }
+    .modal-btns { display: flex; gap: 10px; }
+    .btn-cancel { background: var(--bg); color: var(--grey); border: 1.5px solid var(--border); padding: 10px 20px; border-radius: 8px; font-family: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+    .btn-cancel:hover { background: var(--border); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .sidebar { width: 100%; max-width: 100%; }
+      .layout  { flex-direction: column; height: auto; overflow: auto; }
+      .main    { min-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hdr">
+    <a href="index.html" class="hdr-logo">
+      <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,34 2,34" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="20,14 32,34 8,34" fill="#2563EB" opacity="0.55"/>
+        <line x1="20" y1="2" x2="20" y2="34" stroke="#93C5FD" stroke-width="1.8"/>
+      </svg>
+      Milestone <em>Global IT</em>
+    </a>
+    <span class="hdr-title">Milo Dashboard</span>
+    <div class="hdr-spacer"></div>
+    <a href="index.html" class="hdr-link">← Back to Website</a>
+  </header>
+
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sb-top">
+        <h2>Conversations</h2>
+        <div class="sb-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#9CA3AF" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" id="searchInput" placeholder="Search name or email…">
+        </div>
+      </div>
+      <div class="sb-filters">
+        <button class="sb-filter active" data-filter="all">All</button>
+        <button class="sb-filter" data-filter="open">Open</button>
+        <button class="sb-filter" data-filter="consultation">Consultations</button>
+        <button class="sb-filter" data-filter="escalation">Escalations</button>
+        <button class="sb-filter" data-filter="callback">Callbacks</button>
+        <button class="sb-filter" data-filter="resolved">Resolved</button>
+      </div>
+      <div class="conv-list" id="convList"></div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+      <div class="stats-bar" id="statsBar">
+        <!-- populated by JS -->
+        <div class="stats-actions">
+          <button class="btn-sm btn-outline" id="btnExport" onclick="exportCSV()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Export CSV
+          </button>
+          <button class="btn-sm btn-danger" id="btnClear" onclick="confirmClear()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <div class="detail" id="detailArea">
+        <div class="detail-empty">
+          <div class="detail-empty-ico">💬</div>
+          <h3>Select a conversation</h3>
+          <p>Choose a conversation from the list on the left to view details, the chat log, and lead information.</p>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Clear modal -->
+  <div class="modal-backdrop hidden" id="clearModal">
+    <div class="modal">
+      <h3>Clear All Conversations?</h3>
+      <p>This will permanently delete all conversation history and lead data from this browser. This action cannot be undone.</p>
+      <div class="modal-btns">
+        <button class="btn-sm btn-danger" style="border-radius:8px;padding:10px 20px;font-size:.84rem;font-weight:600;font-family:inherit" onclick="doClear()">Yes, Delete All</button>
+        <button class="btn-cancel" onclick="document.getElementById('clearModal').classList.add('hidden')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const CONVS_KEY = 'mg_convs_v2';
+  const COLORS    = ['#2563EB','#7C3AED','#0891B2','#065F46','#92400E','#BE185D','#1E40AF','#4D7C0F'];
+  let allConvs    = [];
+  let activeId    = null;
+  let filterMode  = 'all';
+  let searchQ     = '';
+
+  /* ── LOAD ── */
+  function loadConvs() {
+    try { allConvs = JSON.parse(localStorage.getItem(CONVS_KEY) || '[]'); } catch(_){ allConvs = []; }
+  }
+
+  function saveConvs() {
+    try { localStorage.setItem(CONVS_KEY, JSON.stringify(allConvs)); } catch(_){}
+  }
+
+  /* ── STATS ── */
+  function renderStats() {
+    const total  = allConvs.length;
+    const open   = allConvs.filter(c => c.status === 'open').length;
+    const leads  = allConvs.filter(c => c.email).length;
+    const escs   = allConvs.filter(c => c.type === 'escalation').length;
+    const consults = allConvs.filter(c => c.type === 'consultation').length;
+
+    const el = document.getElementById('statsBar');
+    const actions = el.querySelector('.stats-actions').outerHTML;
+    el.innerHTML = `
+      <div class="stat-block">
+        <div class="stat-ico" style="background:#EFF6FF">💬</div>
+        <div><h3>${total}</h3><p>Total Conversations</p></div>
+      </div>
+      <div class="stats-sep"></div>
+      <div class="stat-block">
+        <div class="stat-ico" style="background:#DCFCE7">🟢</div>
+        <div><h3>${open}</h3><p>Open</p></div>
+      </div>
+      <div class="stats-sep"></div>
+      <div class="stat-block">
+        <div class="stat-ico" style="background:#EDE9FE">📋</div>
+        <div><h3>${leads}</h3><p>Leads Collected</p></div>
+      </div>
+      <div class="stats-sep"></div>
+      <div class="stat-block">
+        <div class="stat-ico" style="background:#DBEAFE">📅</div>
+        <div><h3>${consults}</h3><p>Consultations</p></div>
+      </div>
+      <div class="stats-sep"></div>
+      <div class="stat-block">
+        <div class="stat-ico" style="background:#FEF3C7">🔔</div>
+        <div><h3>${escs}</h3><p>Escalations</p></div>
+      </div>
+      <div class="stats-actions">${actions.replace('<div class="stats-actions">','').replace('</div>','')}</div>
+    `;
+  }
+
+  /* ── FILTER + RENDER LIST ── */
+  function filtered() {
+    return allConvs.filter(c => {
+      const matchFilter = filterMode === 'all' ||
+        (filterMode === 'open' && c.status === 'open') ||
+        (filterMode === 'resolved' && c.status === 'resolved') ||
+        c.type === filterMode;
+      const q     = searchQ.toLowerCase();
+      const matchQ = !q ||
+        (c.name  && c.name.toLowerCase().includes(q)) ||
+        (c.email && c.email.toLowerCase().includes(q));
+      return matchFilter && matchQ;
+    });
+  }
+
+  function initials(name) {
+    if (!name) return '??';
+    return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+  }
+
+  function colorFor(id) {
+    let h = 0;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) & 0xFFFFFFFF;
+    return COLORS[Math.abs(h) % COLORS.length];
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const now = new Date();
+    const diff = (now - d) / 1000;
+    if (diff < 60)    return 'Just now';
+    if (diff < 3600)  return Math.floor(diff/60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+    return d.toLocaleDateString('en-GB', { day:'2-digit', month:'short' });
+  }
+
+  function typeBadge(c) {
+    const map = { consultation:'badge-consult Consultation', escalation:'badge-esc Escalation', callback:'badge-callback Callback', chat:'badge-chat Chat' };
+    const cls = map[c.type] || 'badge-chat Chat';
+    return `<span class="badge ${cls.split(' ')[0]}">${cls.split(' ')[1]}</span>`;
+  }
+
+  function renderList() {
+    const list = document.getElementById('convList');
+    const items = filtered();
+    if (!items.length) {
+      list.innerHTML = `<div class="sb-empty"><div class="sb-empty-ico">🗂️</div><p>No conversations found.<br>Start chatting on the website to see conversations appear here.</p></div>`;
+      return;
+    }
+    list.innerHTML = items.map(c => {
+      const name   = c.name || 'Anonymous';
+      const color  = colorFor(c.id);
+      const lastMsg= c.msgs && c.msgs.length ? c.msgs[c.msgs.length-1].text : 'No messages';
+      const preview = lastMsg.replace(/<[^>]*>/g,'').substring(0,60) + (lastMsg.length > 60 ? '…' : '');
+      const statusBadge = c.status === 'resolved'
+        ? '<span class="badge badge-resolved">Resolved</span>'
+        : '<span class="badge badge-open">Open</span>';
+      return `
+        <div class="conv-item${c.id === activeId ? ' active' : ''}" onclick="selectConv('${c.id}')">
+          <div class="conv-item-top">
+            <div class="conv-av" style="background:${color}">${initials(name)}</div>
+            <div class="conv-meta">
+              <div class="conv-name">${esc(name)}</div>
+              <div class="conv-email">${c.email ? esc(c.email) : 'No email provided'}</div>
+            </div>
+            <span class="conv-time">${fmtDate(c.ts)}</span>
+          </div>
+          <div class="conv-preview">${esc(preview)}</div>
+          <div class="conv-badges">${typeBadge(c)} ${statusBadge} ${c.email ? '<span class="badge badge-lead">Lead</span>' : ''}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function esc(s) {
+    return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+  }
+
+  /* ── SELECT CONVERSATION ── */
+  function selectConv(id) {
+    activeId = id;
+    renderList();
+    const c = allConvs.find(x => x.id === id);
+    if (!c) return;
+    renderDetail(c);
+  }
+
+  function renderDetail(c) {
+    const name   = c.name || 'Anonymous';
+    const color  = colorFor(c.id);
+    const isOpen = c.status !== 'resolved';
+    const fmtFull = new Date(c.ts).toLocaleString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+
+    const leadFields = [
+      { label: 'Full Name',  val: c.name    },
+      { label: 'Email',      val: c.email   },
+      { label: 'Phone',      val: c.phone   },
+      { label: 'Service',    val: c.service },
+      { label: 'Issue',      val: c.issue   },
+      { label: 'Started',    val: fmtFull   },
+      { label: 'Type',       val: c.type    },
+      { label: 'Status',     val: c.status  },
+    ].filter(f => f.val);
+
+    const msgs = (c.msgs || []).map(m => {
+      if (m.role === 'sys' || m.text.startsWith('[SYS]')) {
+        return `<div class="log-row"><div class="log-bub sys">${esc(m.text.replace('[SYS]',''))}</div></div>`;
+      }
+      const isUser  = m.role === 'user';
+      const avColor = isUser ? color : '#2563EB';
+      const avLabel = isUser ? initials(name) : '🤖';
+      return `
+        <div class="log-row ${m.role}">
+          <div class="log-av-sm" style="background:${isUser ? avColor : avColor}">${isUser ? initials(name) : '🤖'}</div>
+          <div>
+            <div class="log-bub ${m.role}">${esc(m.text)}</div>
+            <span class="log-time">${m.ts || ''}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('detailArea').innerHTML = `
+      <div class="lead-card">
+        <div class="lead-card-top">
+          <div class="lead-av" style="background:${color}">${initials(name)}</div>
+          <div class="lead-info">
+            <h3>${esc(name)}</h3>
+            <p>${c.email || 'No email'} · ${c.type} · ${fmtFull}</p>
+          </div>
+        </div>
+        ${leadFields.length ? `
+          <div class="lead-fields">
+            ${leadFields.map(f => `<div class="lead-field"><label>${f.label}</label><span>${esc(String(f.val))}</span></div>`).join('')}
+          </div>
+        ` : '<p style="color:var(--lgrey);font-size:.82rem">No lead details collected in this conversation.</p>'}
+        <div class="lead-actions">
+          ${c.email ? `<button class="btn-prim btn-blue" onclick="sendEmail('${esc(c.email)}','${esc(name)}')">📧 Send Follow-up Email</button>` : ''}
+          ${isOpen  ? `<button class="btn-prim btn-green" onclick="resolveConv('${c.id}')">✅ Mark Resolved</button>` : ''}
+        </div>
+        <div class="status-row">
+          <label>Status:</label>
+          <select class="status-sel" onchange="changeStatus('${c.id}', this.value)">
+            <option value="open"     ${c.status==='open'?'selected':''}>Open</option>
+            <option value="resolved" ${c.status==='resolved'?'selected':''}>Resolved</option>
+            <option value="archived" ${c.status==='archived'?'selected':''}>Archived</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chat-log">
+        <h4>💬 Chat Transcript (${c.msgs ? c.msgs.length : 0} messages)</h4>
+        <div class="log-msgs">${msgs || '<p style="color:var(--lgrey);font-size:.82rem;text-align:center;padding:20px">No messages recorded.</p>'}</div>
+      </div>
+    `;
+
+    /* Scroll transcript to bottom */
+    const logEl = document.querySelector('.log-msgs');
+    if (logEl) setTimeout(() => { logEl.scrollTop = logEl.scrollHeight; }, 50);
+  }
+
+  /* ── STATUS CHANGE ── */
+  function changeStatus(id, status) {
+    const c = allConvs.find(x => x.id === id);
+    if (!c) return;
+    c.status = status;
+    saveConvs();
+    renderList();
+    renderStats();
+    toast(`Status updated to "${status}"`);
+  }
+
+  function resolveConv(id) { changeStatus(id, 'resolved'); selectConv(id); }
+
+  /* ── SEND EMAIL ── */
+  function sendEmail(email, name) {
+    const subject = encodeURIComponent(`Follow-up from Milestone Global IT`);
+    const body    = encodeURIComponent(`Hi ${name},\n\nThank you for getting in touch with Milestone Global IT. We'd love to follow up on your enquiry...\n\nBest regards,\nMilestone Global IT Team`);
+    window.open(`mailto:${email}?subject=${subject}&body=${body}`);
+  }
+
+  /* ── EXPORT CSV ── */
+  function exportCSV() {
+    const rows = [['ID','Name','Email','Phone','Service','Issue','Type','Status','Date']];
+    allConvs.forEach(c => {
+      rows.push([
+        c.id, c.name||'', c.email||'', c.phone||'', c.service||'', c.issue||'',
+        c.type, c.status, c.ts
+      ]);
+    });
+    const csv  = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url;
+    a.download = `milestone-conversations-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('✅ CSV exported successfully');
+  }
+
+  /* ── CLEAR ALL ── */
+  function confirmClear() { document.getElementById('clearModal').classList.remove('hidden'); }
+  function doClear() {
+    localStorage.removeItem(CONVS_KEY);
+    localStorage.removeItem('mg_chat_v2');
+    allConvs = [];
+    activeId = null;
+    document.getElementById('clearModal').classList.add('hidden');
+    document.getElementById('detailArea').innerHTML = `
+      <div class="detail-empty">
+        <div class="detail-empty-ico">🗑️</div>
+        <h3>All conversations cleared</h3>
+        <p>Start a new chat on the website to begin collecting conversations again.</p>
+      </div>
+    `;
+    renderStats();
+    renderList();
+    toast('All conversations deleted');
+  }
+
+  /* ── TOAST ── */
+  function toast(msg) {
+    const t = document.createElement('div');
+    t.className   = 'toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(8px)'; t.style.transition = 'all .3s ease'; setTimeout(() => t.remove(), 350); }, 2600);
+  }
+
+  /* ── FILTERS ── */
+  document.querySelectorAll('.sb-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sb-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterMode = btn.dataset.filter;
+      renderList();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function () {
+    searchQ = this.value;
+    renderList();
+  });
+
+  /* ── INIT ── */
+  loadConvs();
+  renderStats();
+  renderList();
+
+  /* Auto-refresh every 10 seconds */
+  setInterval(() => {
+    loadConvs();
+    renderStats();
+    renderList();
+    if (activeId) {
+      const c = allConvs.find(x => x.id === activeId);
+      if (c) renderDetail(c);
+    }
+  }, 10000);
+
+  /* Demo data if empty */
+  if (!allConvs.length) {
+    const demo = [
+      {
+        id: 'cv_demo1', type: 'consultation', name: 'Sarah Mitchell', email: 'sarah@mitchellinteriors.co.uk',
+        phone: '+44 7700 123456', service: 'AI Agents', status: 'open',
+        ts: new Date(Date.now() - 3600000).toISOString(), online: true,
+        msgs: [
+          { role:'bot',  text:"Hi there! I'm Milo, your AI assistant. How can I help?",   ts:'09:00' },
+          { role:'user', text:"I'm interested in an AI chatbot for my interior design business.", ts:'09:01' },
+          { role:'bot',  text:"Excellent choice! Our AI agents work 24/7 handling enquiries.", ts:'09:01' },
+          { role:'user', text:"Can I book a consultation?", ts:'09:02' },
+          { role:'bot',  text:"Of course! Let me collect a few details...", ts:'09:02' },
+        ],
+      },
+      {
+        id: 'cv_demo2', type: 'escalation', name: 'James O\'Brien', email: 'james@obriencons.co.uk',
+        phone: '+44 7711 234567', issue: 'Need urgent help with server migration', status: 'resolved',
+        ts: new Date(Date.now() - 86400000).toISOString(), online: false,
+        msgs: [
+          { role:'bot',  text:"Hi there! How can I help?",                                  ts:'16:30' },
+          { role:'user', text:"I need to speak to a human about an urgent server issue.",    ts:'16:31' },
+          { role:'bot',  text:"Of course! Let me get the team on this right away.",          ts:'16:31' },
+        ],
+      },
+      {
+        id: 'cv_demo3', type: 'callback', name: 'Amara Patel', email: 'amara@patelclinic.co.uk',
+        phone: '+44 7722 345678', status: 'open',
+        ts: new Date(Date.now() - 7200000).toISOString(), online: true,
+        msgs: [
+          { role:'bot',  text:"Hi! I'm Milo. How can I help?",                              ts:'11:15' },
+          { role:'user', text:"Can someone call me back about your AI voice agent service?", ts:'11:16' },
+          { role:'bot',  text:"Of course — I'll arrange that for you!",                      ts:'11:16' },
+        ],
+      },
+    ];
+    localStorage.setItem(CONVS_KEY, JSON.stringify(demo));
+    loadConvs();
+    renderStats();
+    renderList();
+    toast('📋 Demo data loaded — start chatting on the website for real conversations!');
+  }
+</script>
+</body>
+</html>
